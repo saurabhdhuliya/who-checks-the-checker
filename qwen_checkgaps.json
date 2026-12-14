@@ -1,0 +1,32 @@
+{
+ "tasks": 192,
+ "bugs": 576,
+ "missed": 562,
+ "questions": {
+  "INPUT NEVER CHECKED": 122,
+  "NEVER TOGETHER": 96,
+  "ONLY EQUALITY": 41
+ },
+ "per_rule": {
+  "NONE": {
+   "bugs_flagged": 294,
+   "missed": 287
+  },
+  "ANY": {
+   "bugs_flagged": 282,
+   "missed": 275
+  },
+  "NEVER TOGETHER": {
+   "bugs_flagged": 168,
+   "missed": 165
+  },
+  "INPUT NEVER CHECKED": {
+   "bugs_flagged": 88,
+   "missed": 84
+  },
+  "ONLY EQUALITY": {
+   "bugs_flagged": 59,
+   "missed": 59
+  }
+ }
+}
