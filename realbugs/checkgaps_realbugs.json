@@ -1,0 +1,318 @@
+{
+ "aon_timer_threshold": {
+  "A": {
+   "questions": 6,
+   "on_target": 5,
+   "rules": [
+    "ONLY EQUALITY",
+    "ONLY EQUALITY",
+    "INPUT NEVER CHECKED",
+    "INPUT NEVER CHECKED",
+    "INPUT NEVER CHECKED"
+   ],
+   "all": [
+    [
+     "ONLY EQUALITY",
+     "Checks only say what happens when wkup_count_q == wkup_thold_q. What should happen when wkup_count_q is above or below wkup_thold_q (for example, if it is written past it)?"
+    ],
+    [
+     "ONLY EQUALITY",
+     "Checks only say what happens when wdog_bark_thold_q == wdog_count_q. What should happen when wdog_bark_thold_q is above or below wdog_count_q (for example, if it is written past it)?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_incr' does. Is 'wdog_incr' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_count_q' does. Is 'wdog_count_q' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bark_thold_q' does. Is 'wdog_bark_thold_q' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bite_thold_q' does. Is 'wdog_bite_thold_q' really meant to have no effect?"
+    ]
+   ]
+  },
+  "B": {
+   "questions": 1,
+   "on_target": 1,
+   "rules": [
+    "INPUT NEVER CHECKED"
+   ],
+   "all": [
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bite_thold_q' does. Is 'wdog_bite_thold_q' really meant to have no effect?"
+    ]
+   ]
+  }
+ },
+ "sysrst_keyintr_h2l": {
+  "A": {
+   "questions": 2,
+   "on_target": 1,
+   "rules": [
+    "ONE EDGE ONLY"
+   ],
+   "all": [
+    [
+     "ONE EDGE ONLY",
+     "Checks say what happens when 'h2l_met_d' falls, but not when it rises. Is the right edge checked, and what should happen when 'h2l_met_d' rises?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'l2h_met_d' does. Is 'l2h_met_d' really meant to have no effect?"
+    ]
+   ]
+  },
+  "B": {
+   "questions": 2,
+   "on_target": 1,
+   "rules": [
+    "ONE EDGE ONLY"
+   ],
+   "all": [
+    [
+     "ONE EDGE ONLY",
+     "Checks say what happens when 'h2l_met_d' rises, but not when it falls. Is the right edge checked, and what should happen when 'h2l_met_d' falls?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'l2h_met_d' does. Is 'l2h_met_d' really meant to have no effect?"
+    ]
+   ]
+  }
+ },
+ "sysrst_intr_ack": {
+  "A": {
+   "questions": 1,
+   "on_target": 1,
+   "rules": [
+    "NEVER TOGETHER"
+   ],
+   "all": [
+    [
+     "NEVER TOGETHER",
+     "'aon_intr_ack' and 'aon_intr_event_pulse' both change aon_intr_req, but no check has both in the same cycle. What should happen when they arrive together?"
+    ]
+   ]
+  },
+  "B": {
+   "questions": 1,
+   "on_target": 1,
+   "rules": [
+    "INPUT NEVER CHECKED"
+   ],
+   "all": [
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'aon_intr_ack' does. Is 'aon_intr_ack' really meant to have no effect?"
+    ]
+   ]
+  }
+ },
+ "uart_rx_overflow": {
+  "A": {
+   "questions": 2,
+   "on_target": 2,
+   "rules": [
+    "INPUT NEVER CHECKED",
+    "INPUT NEVER CHECKED"
+   ],
+   "all": [
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'event_rx_frame_err' does. Is 'event_rx_frame_err' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'event_rx_parity_err' does. Is 'event_rx_parity_err' really meant to have no effect?"
+    ]
+   ]
+  },
+  "B": {
+   "questions": 3,
+   "on_target": 2,
+   "rules": [
+    "INPUT NEVER CHECKED",
+    "INPUT NEVER CHECKED"
+   ],
+   "all": [
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'rx_valid' does. Is 'rx_valid' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'event_rx_frame_err' does. Is 'event_rx_frame_err' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'event_rx_parity_err' does. Is 'event_rx_parity_err' really meant to have no effect?"
+    ]
+   ]
+  }
+ },
+ "rv_timer_mtimecmp": {
+  "A": {
+   "questions": 2,
+   "on_target": 1,
+   "rules": [
+    "INPUT NEVER CHECKED"
+   ],
+   "all": [
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'mtimecmp_update' does. Is 'mtimecmp_update' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'intr_timer_en' does. Is 'intr_timer_en' really meant to have no effect?"
+    ]
+   ]
+  },
+  "B": {
+   "questions": 1,
+   "on_target": 0,
+   "rules": [],
+   "all": [
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'intr_timer_en' does. Is 'intr_timer_en' really meant to have no effect?"
+    ]
+   ]
+  }
+ },
+ "aon_timer_lc_polarity": {
+  "A": {
+   "questions": 14,
+   "on_target": 0,
+   "rules": [],
+   "all": [
+    [
+     "NEVER GOES DOWN",
+     "Checks let 'wdog_count_o' rise but none says what brings it down. What should make 'wdog_count_o' decrease or clear?"
+    ],
+    [
+     "NEVER TOGETHER",
+     "'sleep_mode_i' and 'wdog_count_reg_wr_i' both change wdog_count_o, but no check has both in the same cycle. What should happen when they arrive together?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_ctrl_reg_wr_i' does. Is 'wkup_ctrl_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_ctrl_wr_data_i' does. Is 'wkup_ctrl_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_thold_reg_wr_i' does. Is 'wkup_thold_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_thold_wr_data_i' does. Is 'wkup_thold_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_count_reg_wr_i' does. Is 'wkup_count_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_count_wr_data_i' does. Is 'wkup_count_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_ctrl_reg_wr_i' does. Is 'wdog_ctrl_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_ctrl_wr_data_i' does. Is 'wdog_ctrl_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bark_thold_reg_wr_i' does. Is 'wdog_bark_thold_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bark_thold_wr_data_i' does. Is 'wdog_bark_thold_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bite_thold_reg_wr_i' does. Is 'wdog_bite_thold_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bite_thold_wr_data_i' does. Is 'wdog_bite_thold_wr_data_i' really meant to have no effect?"
+    ]
+   ]
+  },
+  "B": {
+   "questions": 14,
+   "on_target": 0,
+   "rules": [],
+   "all": [
+    [
+     "NEVER GOES DOWN",
+     "Checks let 'wdog_count_o' rise but none says what brings it down. What should make 'wdog_count_o' decrease or clear?"
+    ],
+    [
+     "NEVER TOGETHER",
+     "'sleep_mode_i' and 'wdog_count_reg_wr_i' both change wdog_count_o, but no check has both in the same cycle. What should happen when they arrive together?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_ctrl_reg_wr_i' does. Is 'wkup_ctrl_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_ctrl_wr_data_i' does. Is 'wkup_ctrl_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_thold_reg_wr_i' does. Is 'wkup_thold_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_thold_wr_data_i' does. Is 'wkup_thold_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_count_reg_wr_i' does. Is 'wkup_count_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wkup_count_wr_data_i' does. Is 'wkup_count_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_ctrl_reg_wr_i' does. Is 'wdog_ctrl_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_ctrl_wr_data_i' does. Is 'wdog_ctrl_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bark_thold_reg_wr_i' does. Is 'wdog_bark_thold_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bark_thold_wr_data_i' does. Is 'wdog_bark_thold_wr_data_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bite_thold_reg_wr_i' does. Is 'wdog_bite_thold_reg_wr_i' really meant to have no effect?"
+    ],
+    [
+     "INPUT NEVER CHECKED",
+     "No check says what 'wdog_bite_thold_wr_data_i' does. Is 'wdog_bite_thold_wr_data_i' really meant to have no effect?"
+    ]
+   ]
+  }
+ }
+}

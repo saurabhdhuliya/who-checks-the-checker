@@ -1,0 +1,65 @@
+[
+ {"id": "aon_timer_threshold", "commit": "b534e70385", "date": "2022-01-19", "block": "aon_timer",
+  "title": "Align threshold behaviour with documentation",
+  "spec": "When it reaches / exceeds the wake threshold, a level wakeup signal is sent to the power manager and a level IRQ is sent to the processor. ... When the first threshold is met or exceeded, ... This first threshold is known as the watchdog bark.",
+  "spec_src": "hw/ip/aon_timer/doc/_index.md at b534e70385^",
+  "clk": "clk_i", "rst": "rst_ni",
+  "A": {
+   "A1 interrupt when count equals threshold": "@(posedge clk_i) disable iff (!rst_ni) wkup_incr && wkup_count_q == wkup_thold_q |-> wkup_intr_o",
+   "A2 interrupt only at equality": "@(posedge clk_i) disable iff (!rst_ni) wkup_intr_o |-> wkup_count_q == wkup_thold_q",
+   "A3 bark only at equality": "@(posedge clk_i) disable iff (!rst_ni) wdog_intr_o |-> wdog_count_q == wdog_bark_thold_q"},
+  "B": {
+   "B1 wakeup IRQ when count reaches or exceeds threshold": "@(posedge clk_i) disable iff (!rst_ni) wkup_incr && wkup_count_q >= wkup_thold_q |-> wkup_intr_o",
+   "B2 bark when count meets or exceeds threshold": "@(posedge clk_i) disable iff (!rst_ni) wdog_incr && wdog_count_q >= wdog_bark_thold_q |-> wdog_intr_o"},
+  "mustfail": "@(posedge clk_i) disable iff (!rst_ni) 1'b1 |-> !wkup_intr_o"},
+
+ {"id": "sysrst_keyintr_h2l", "commit": "75784ad5ff", "date": "2021-12-14", "block": "sysrst_ctrl",
+  "title": "Fix H2L met pulse detection (#9660)",
+  "spec": "When sysrst_ctrl detects a transition (H->L or L->H) as specified in KEY_INTR_CTL and it meets the debounce requirement in KEY_INTR_DEBOUNCE_CTL, sysrst_ctrl sets the KEY_INTR_STATUS register to indicate the interrupt cause and send out a consolidated interrupt to the PLIC.",
+  "spec_src": "hw/ip/sysrst_ctrl/doc/_index.md at 75784ad5ff^",
+  "clk": "clk_i", "rst": "rst_ni",
+  "A": {
+   "A1 H2L status set when the met signal falls": "@(posedge clk_i) disable iff (!rst_ni) $past(rst_ni) && !h2l_met_d && $past(h2l_met_d) |-> h2l_status_de",
+   "A2 no H2L status while met is high": "@(posedge clk_i) disable iff (!rst_ni) h2l_met_d |-> !h2l_status_de"},
+  "B": {
+   "B1 H2L status set when the debounce requirement becomes met": "@(posedge clk_i) disable iff (!rst_ni) $past(rst_ni) && h2l_met_d && !$past(h2l_met_d) |-> h2l_status_de",
+   "B2 no H2L status unless the debounce requirement is met": "@(posedge clk_i) disable iff (!rst_ni) !h2l_met_d |-> !h2l_status_de"},
+  "mustfail": "@(posedge clk_i) disable iff (!rst_ni) 1'b1 |-> !l2h_status_de"},
+
+ {"id": "sysrst_intr_ack", "commit": "560bc94240", "date": "2022-08-05", "block": "sysrst_ctrl",
+  "title": "Change priority order of interrupt ACK (same-cycle event + ack)",
+  "spec": "When sysrst_ctrl detects a transition ... and it meets the debounce requirement ..., sysrst_ctrl sets the KEY_INTR_STATUS register to indicate the interrupt cause and send out a consolidated interrupt to the PLIC.",
+  "spec_src": "hw/ip/sysrst_ctrl/doc/_index.md at 560bc94240^",
+  "clk": "clk_aon_i", "rst": "rst_aon_ni",
+  "A": {
+   "A1 ack clears the request": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) aon_intr_ack |=> !aon_intr_req",
+   "A2 event without ack raises the request": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) !aon_intr_ack && aon_intr_event_pulse |=> aon_intr_req"},
+  "B": {
+   "B1 every detected event sends an interrupt request": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) aon_intr_event_pulse |=> aon_intr_req"},
+  "mustfail": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) 1'b1 |-> !aon_intr_req"},
+
+ {"id": "uart_rx_overflow", "commit": "2d4e253502", "date": "2019-10-10", "block": "uart",
+  "title": "Condition of Overflow (frame/parity error bytes are not written)",
+  "spec": "If either FIFO receives an additional write request when its FIFO is full, the interrupt tx_overflow or rx_overflow is asserted and the character is dropped.",
+  "spec_src": "hw/ip/uart/doc/uart.md at 2d4e253502^",
+  "clk": "clk_i", "rst": "rst_ni",
+  "A": {
+   "A1 overflow when a byte arrives and FIFO is full": "@(posedge clk_i) disable iff (!rst_ni) rx_valid && !rx_fifo_wready |-> event_rx_overflow",
+   "A2 overflow only when a byte arrives and FIFO is full": "@(posedge clk_i) disable iff (!rst_ni) event_rx_overflow |-> rx_valid && !rx_fifo_wready"},
+  "B": {
+   "B1 write request to a full FIFO raises overflow": "@(posedge clk_i) disable iff (!rst_ni) rx_fifo_wvalid && !rx_fifo_wready |-> event_rx_overflow",
+   "B2 overflow only on a write request to a full FIFO": "@(posedge clk_i) disable iff (!rst_ni) event_rx_overflow |-> rx_fifo_wvalid && !rx_fifo_wready"},
+  "mustfail": "@(posedge clk_i) disable iff (!rst_ni) 1'b1 |-> !event_rx_overflow"},
+
+ {"id": "rv_timer_mtimecmp", "commit": "048702d7b8", "date": "2020-01-31", "block": "rv_timer",
+  "title": "Int clr by mtimecmp update (issue #1404)",
+  "spec": "RISC-V Privileged spec (cited in the commit): the timer interrupt remains posted until mtimecmp becomes greater than mtime, typically as a result of writing mtimecmp.",
+  "spec_src": "RISC-V Privileged Architecture, machine timer registers; commit message of 048702d7b8",
+  "clk": "clk_i", "rst": "rst_ni",
+  "A": {
+   "A1 interrupt state is sticky": "@(posedge clk_i) disable iff (!rst_ni) intr_timer_state_q |=> intr_timer_state_q",
+   "A2 timer expiry sets interrupt state": "@(posedge clk_i) disable iff (!rst_ni) intr_timer_set |=> intr_timer_state_q"},
+  "B": {
+   "B1 writing mtimecmp to a not-expired value drops the interrupt": "@(posedge clk_i) disable iff (!rst_ni) mtimecmp_update && !intr_timer_set |=> !intr_timer_state_q"},
+  "mustfail": "@(posedge clk_i) disable iff (!rst_ni) 1'b1 |-> !intr_timer_state_q"}
+]

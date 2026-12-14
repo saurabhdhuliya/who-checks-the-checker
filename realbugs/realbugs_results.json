@@ -1,0 +1,237 @@
+{
+ "rows": [
+  {
+   "case": "aon_timer_threshold",
+   "side": "A",
+   "name": "A1 interrupt when count equals threshold",
+   "pre": "pass",
+   "post": "pass",
+   "verdict": "same on both",
+   "harness_ok": true
+  },
+  {
+   "case": "aon_timer_threshold",
+   "side": "A",
+   "name": "A2 interrupt only at equality",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "aon_timer_threshold",
+   "side": "A",
+   "name": "A3 bark only at equality",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "aon_timer_threshold",
+   "side": "B",
+   "name": "B1 wakeup IRQ when count reaches or exceeds threshold",
+   "pre": "fail",
+   "post": "pass",
+   "verdict": "CATCHES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "aon_timer_threshold",
+   "side": "B",
+   "name": "B2 bark when count meets or exceeds threshold",
+   "pre": "fail",
+   "post": "pass",
+   "verdict": "CATCHES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "sysrst_keyintr_h2l",
+   "side": "A",
+   "name": "A1 H2L status set when the met signal falls",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "sysrst_keyintr_h2l",
+   "side": "A",
+   "name": "A2 no H2L status while met is high",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "sysrst_keyintr_h2l",
+   "side": "B",
+   "name": "B1 H2L status set when the debounce requirement becomes met",
+   "pre": "fail",
+   "post": "pass",
+   "verdict": "CATCHES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "sysrst_keyintr_h2l",
+   "side": "B",
+   "name": "B2 no H2L status unless the debounce requirement is met",
+   "pre": "fail",
+   "post": "pass",
+   "verdict": "CATCHES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "sysrst_intr_ack",
+   "side": "A",
+   "name": "A1 ack clears the request",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "sysrst_intr_ack",
+   "side": "A",
+   "name": "A2 event without ack raises the request",
+   "pre": "pass",
+   "post": "pass",
+   "verdict": "same on both",
+   "harness_ok": true
+  },
+  {
+   "case": "sysrst_intr_ack",
+   "side": "B",
+   "name": "B1 every detected event sends an interrupt request",
+   "pre": "fail",
+   "post": "pass",
+   "verdict": "CATCHES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "uart_rx_overflow",
+   "side": "A",
+   "name": "A1 overflow when a byte arrives and FIFO is full",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "uart_rx_overflow",
+   "side": "A",
+   "name": "A2 overflow only when a byte arrives and FIFO is full",
+   "pre": "pass",
+   "post": "pass",
+   "verdict": "same on both",
+   "harness_ok": true
+  },
+  {
+   "case": "uart_rx_overflow",
+   "side": "B",
+   "name": "B1 write request to a full FIFO raises overflow",
+   "pre": "pass",
+   "post": "pass",
+   "verdict": "same on both",
+   "harness_ok": true
+  },
+  {
+   "case": "uart_rx_overflow",
+   "side": "B",
+   "name": "B2 overflow only on a write request to a full FIFO",
+   "pre": "fail",
+   "post": "pass",
+   "verdict": "CATCHES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "rv_timer_mtimecmp",
+   "side": "A",
+   "name": "A1 interrupt state is sticky",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "rv_timer_mtimecmp",
+   "side": "A",
+   "name": "A2 timer expiry sets interrupt state",
+   "pre": "pass",
+   "post": "fail",
+   "verdict": "CERTIFIES BUG",
+   "harness_ok": true
+  },
+  {
+   "case": "rv_timer_mtimecmp",
+   "side": "B",
+   "name": "B1 writing mtimecmp to a not-expired value drops the interrupt",
+   "pre": "fail",
+   "post": "pass",
+   "verdict": "CATCHES BUG",
+   "harness_ok": true
+  }
+ ],
+ "summary": {
+  "aon_timer_threshold": {
+   "A": {
+    "catch": 0,
+    "certify": 2,
+    "n": 3
+   },
+   "B": {
+    "catch": 2,
+    "certify": 0,
+    "n": 2
+   }
+  },
+  "sysrst_keyintr_h2l": {
+   "A": {
+    "catch": 0,
+    "certify": 2,
+    "n": 2
+   },
+   "B": {
+    "catch": 2,
+    "certify": 0,
+    "n": 2
+   }
+  },
+  "sysrst_intr_ack": {
+   "A": {
+    "catch": 0,
+    "certify": 1,
+    "n": 2
+   },
+   "B": {
+    "catch": 1,
+    "certify": 0,
+    "n": 1
+   }
+  },
+  "uart_rx_overflow": {
+   "A": {
+    "catch": 0,
+    "certify": 1,
+    "n": 2
+   },
+   "B": {
+    "catch": 1,
+    "certify": 0,
+    "n": 2
+   }
+  },
+  "rv_timer_mtimecmp": {
+   "A": {
+    "catch": 0,
+    "certify": 2,
+    "n": 2
+   },
+   "B": {
+    "catch": 1,
+    "certify": 0,
+    "n": 1
+   }
+  }
+ }
+}
