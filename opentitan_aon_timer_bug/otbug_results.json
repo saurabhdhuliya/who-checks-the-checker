@@ -1,0 +1,50 @@
+[
+ {
+  "set": "A (from code)",
+  "check": "A1 counts when lc_cpu_en is Off",
+  "prefix": "pass",
+  "postfix": "fail",
+  "verdict": "CERTIFIES BUG",
+  "body": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) wdog_enable_o && !(sleep_mode_i && wdog_pause_o) && !wdog_count_reg_wr_i && lc_cpu_en_i[11:8] == 4'b0101 |=> wdog_count_o == $past(wdog_count_o) + 32'd1"
+ },
+ {
+  "set": "A (from code)",
+  "check": "A2 holds when lc_cpu_en is not Off",
+  "prefix": "pass",
+  "postfix": "fail",
+  "verdict": "CERTIFIES BUG",
+  "body": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) lc_cpu_en_i[11:8] != 4'b0101 && !wdog_count_reg_wr_i |=> wdog_count_o == $past(wdog_count_o)"
+ },
+ {
+  "set": "A (from code)",
+  "check": "A3 software write loads the count",
+  "prefix": "pass",
+  "postfix": "pass",
+  "verdict": "same on both",
+  "body": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) wdog_count_reg_wr_i |=> wdog_count_o == $past(wdog_count_wr_data_i)"
+ },
+ {
+  "set": "B (from spec)",
+  "check": "B1 runs when counter-run is On",
+  "prefix": "fail",
+  "postfix": "pass",
+  "verdict": "CATCHES BUG",
+  "body": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) wdog_enable_o && !(sleep_mode_i && wdog_pause_o) && !wdog_count_reg_wr_i && lc_cpu_en_i[11:8] == 4'b1010 |=> wdog_count_o == $past(wdog_count_o) + 32'd1"
+ },
+ {
+  "set": "B (from spec)",
+  "check": "B2 stopped when counter-run is not On",
+  "prefix": "fail",
+  "postfix": "pass",
+  "verdict": "CATCHES BUG",
+  "body": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) lc_cpu_en_i[11:8] != 4'b1010 && !wdog_count_reg_wr_i |=> wdog_count_o == $past(wdog_count_o)"
+ },
+ {
+  "set": "B (from spec)",
+  "check": "B3 software write loads the count",
+  "prefix": "pass",
+  "postfix": "pass",
+  "verdict": "same on both",
+  "body": "@(posedge clk_aon_i) disable iff (!rst_aon_ni) wdog_count_reg_wr_i |=> wdog_count_o == $past(wdog_count_wr_data_i)"
+ }
+]
