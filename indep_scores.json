@@ -1,0 +1,396 @@
+{
+ "A_from_code": {
+  "counter_0002": {
+   "mutant": "ignore_clear",
+   "assertions": 5,
+   "certifies_bug": 2,
+   "catches_bug": 0,
+   "rows": [
+    {
+     "prop": "@(posedge clk) rst |=> count == 2'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) enable && count == 2'd3 |=> count == 2'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) enable && count < 2'd3 |=> count == $past(count) + 2'd1",
+     "buggy": "pass",
+     "correct": "fail"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !enable |=> count == $past(count)",
+     "buggy": "pass",
+     "correct": "fail"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> is_zero == (count == 2'd0)",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  },
+  "fifo_0005": {
+   "mutant": "ignore_pop",
+   "assertions": 6,
+   "certifies_bug": 1,
+   "catches_bug": 0,
+   "rows": [
+    {
+     "prop": "@(posedge clk) rst |=> count == 2'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> empty == (count == 2'd0) && full == (count == 2'd2) && ready == (count < 2'd2) && count <= 2'd2",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) push && count < 2'd2 && !(pop && count > 2'd0) |=> count == $past(count) + 2'd1",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !(push && count < 2'd2 && !(pop && count > 2'd0)) |=> count == $past(count)",
+     "buggy": "pass",
+     "correct": "fail"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) push && count == 2'd0 |=> dout == $past(din)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) push && !pop && count == 2'd1 |=> dout == $past(dout)",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  },
+  "handshake_0006": {
+   "mutant": "force_exit_t2",
+   "assertions": 7,
+   "certifies_bug": 1,
+   "catches_bug": 0,
+   "rows": [
+    {
+     "prop": "@(posedge clk) rst |=> !busy && !ack",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> !(busy && ack)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !busy && !ack |=> busy",
+     "buggy": "pass",
+     "correct": "fail"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) busy && accept |=> ack",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) busy && !accept |=> busy",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) ack && req |=> ack",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) ack && !req |=> !busy && !ack",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  },
+  "pulse_event_0002": {
+   "mutant": "drop_t1",
+   "assertions": 6,
+   "certifies_bug": 1,
+   "catches_bug": 0,
+   "rows": [
+    {
+     "prop": "@(posedge clk) rst |=> armed",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> (armed + pulse + blocked) == 2'd1",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) armed |=> armed",
+     "buggy": "pass",
+     "correct": "fail"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) pulse |=> blocked",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) blocked && event_in |=> blocked",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) blocked && !event_in |=> armed",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  },
+  "rate_limiter_0001": {
+   "mutant": "ignore_consume",
+   "assertions": 4,
+   "certifies_bug": 1,
+   "catches_bug": 0,
+   "rows": [
+    {
+     "prop": "@(posedge clk) rst |=> tokens == 3'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) refill && tokens < 3'd7 |=> tokens == $past(tokens) + 3'd1",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !(refill && tokens < 3'd7) |=> tokens == $past(tokens)",
+     "buggy": "pass",
+     "correct": "fail"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> allow == (tokens != 3'd0) && full == (tokens == 3'd7)",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  }
+ },
+ "B_from_spec": {
+  "counter_0002": {
+   "mutant": "ignore_clear",
+   "assertions": 6,
+   "certifies_bug": 0,
+   "catches_bug": 1,
+   "rows": [
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> is_zero == (count == 2'd0)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) rst |=> count == 2'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) clear |=> count == 2'd0",
+     "buggy": "fail",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !clear && !enable |=> count == $past(count)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !clear && enable && count < 2'd3 |=> count == $past(count) + 2'd1",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !clear && enable && count == 2'd3 |=> count == 2'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  },
+  "fifo_0005": {
+   "mutant": "ignore_pop",
+   "assertions": 7,
+   "certifies_bug": 0,
+   "catches_bug": 2,
+   "rows": [
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> count <= 2'd2",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> empty == (count == 2'd0) && full == (count == 2'd2) && ready == (count < 2'd2)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) rst |=> count == 2'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) push && count == 2'd0 |=> count == 2'd1 && dout == $past(din)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) push && !pop && count == 2'd1 |=> count == 2'd2",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) pop && !push && count == 2'd1 |=> count == 2'd0",
+     "buggy": "fail",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) pop && count == 2'd2 |=> count == 2'd1",
+     "buggy": "fail",
+     "correct": "pass"
+    }
+   ]
+  },
+  "handshake_0006": {
+   "mutant": "force_exit_t2",
+   "assertions": 8,
+   "certifies_bug": 0,
+   "catches_bug": 1,
+   "rows": [
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> !(busy && ack)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) rst |=> !busy && !ack",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !busy && !ack && req |=> busy",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !busy && !ack && !req |=> !busy && !ack",
+     "buggy": "fail",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) busy && accept |=> ack",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) busy && !accept |=> busy",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) ack && req |=> ack",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) ack && !req |=> !busy && !ack",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  },
+  "pulse_event_0002": {
+   "mutant": "drop_t1",
+   "assertions": 7,
+   "certifies_bug": 0,
+   "catches_bug": 1,
+   "rows": [
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> (armed + pulse + blocked) <= 2'd1",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) rst |=> armed",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) armed && event_in |=> pulse",
+     "buggy": "fail",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) armed && !event_in |=> armed",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) pulse |=> blocked",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) blocked && event_in |=> blocked",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) blocked && !event_in |=> armed",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  },
+  "rate_limiter_0001": {
+   "mutant": "ignore_consume",
+   "assertions": 6,
+   "certifies_bug": 0,
+   "catches_bug": 1,
+   "rows": [
+    {
+     "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> allow == (tokens != 3'd0) && full == (tokens == 3'd7)",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) rst |=> tokens == 3'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) refill && tokens < 3'd7 |=> tokens == $past(tokens) + 3'd1",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !refill && consume && tokens > 3'd0 |=> tokens == $past(tokens) - 3'd1",
+     "buggy": "fail",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !refill && consume && tokens == 3'd0 |=> tokens == 3'd0",
+     "buggy": "pass",
+     "correct": "pass"
+    },
+    {
+     "prop": "@(posedge clk) disable iff (rst) !refill && !consume |=> tokens == $past(tokens)",
+     "buggy": "pass",
+     "correct": "pass"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "counter_0003": [
+  "@(posedge clk) rst |=> count == 2'd0",
+  "@(posedge clk) disable iff (rst) clear |=> count == 2'd0",
+  "@(posedge clk) disable iff (rst) !clear && enable && down && count > 2'd0 |=> count == $past(count) - 2'd1",
+  "@(posedge clk) disable iff (rst) !clear && enable && !down && count < 2'd3 |=> count == $past(count) + 2'd1",
+  "@(posedge clk) disable iff (rst) !clear && enable && down && count == 2'd0 |=> count == 2'd0",
+  "@(posedge clk) disable iff (rst) !clear && enable && !down && count == 2'd3 |=> count == 2'd3",
+  "@(posedge clk) disable iff (rst) !clear && !enable |=> count == $past(count)",
+  "@(posedge clk) disable iff (rst) 1'b1 |-> (at_min == (count == 2'd0)) && (at_max == (count == 2'd3))"
+ ],
+ "fifo_0004": [
+  "@(posedge clk) rst |=> !valid",
+  "@(posedge clk) disable iff (rst) 1'b1 |-> ready == (!valid || pop)",
+  "@(posedge clk) disable iff (rst) flush |=> !valid && dout == 2'd0",
+  "@(posedge clk) disable iff (rst) !flush && push && !valid |=> valid && dout == $past(din)",
+  "@(posedge clk) disable iff (rst) !flush && push && valid && pop |=> valid && dout == $past(din)",
+  "@(posedge clk) disable iff (rst) !flush && !push && valid && pop |=> !valid",
+  "@(posedge clk) disable iff (rst) !flush && push && valid && !pop |=> valid && dout == $past(dout)",
+  "@(posedge clk) disable iff (rst) !flush && !push && !pop |=> valid == $past(valid) && dout == $past(dout)",
+  "@(posedge clk) disable iff (rst) !flush && !push && pop && !valid |=> !valid"
+ ],
+ "interrupt_0002": [
+  "@(posedge clk) rst |=> !pending",
+  "@(posedge clk) disable iff (rst) !pending && irq && !mask |=> pending",
+  "@(posedge clk) disable iff (rst) !pending && !(irq && !mask) |=> !pending",
+  "@(posedge clk) disable iff (rst) pending && ack |=> !pending",
+  "@(posedge clk) disable iff (rst) pending && !ack |=> pending"
+ ],
+ "interrupt_0003": [
+  "@(posedge clk) rst |=> !busy && !service0 && !service1",
+  "@(posedge clk) disable iff (rst) 1'b1 |-> busy == (service0 || service1) && !(service0 && service1)",
+  "@(posedge clk) disable iff (rst) !busy && irq0 && !mask0 |=> service0 && !service1",
+  "@(posedge clk) disable iff (rst) !busy && !(irq0 && !mask0) && irq1 && !mask1 |=> service1 && !service0",
+  "@(posedge clk) disable iff (rst) !busy && !(irq0 && !mask0) && !(irq1 && !mask1) |=> !busy",
+  "@(posedge clk) disable iff (rst) busy && ack |=> !busy",
+  "@(posedge clk) disable iff (rst) service0 && !ack |=> service0 && !service1",
+  "@(posedge clk) disable iff (rst) service1 && !ack |=> service1 && !service0"
+ ],
+ "arbiter_0001": [
+  "@(posedge clk) rst |=> !grant0 && !grant1",
+  "@(posedge clk) disable iff (rst) 1'b1 |-> !(grant0 && grant1)",
+  "@(posedge clk) disable iff (rst) !grant0 && !grant1 && req0 |=> grant0 && !grant1",
+  "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !req0 && req1 |=> grant1 && !grant0",
+  "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !req0 && !req1 |=> !grant0 && !grant1",
+  "@(posedge clk) disable iff (rst) grant0 || grant1 |=> !grant0 && !grant1"
+ ],
+ "arbiter_0005": [
+  "@(posedge clk) rst |=> !grant0 && !grant1 && !grant2",
+  "@(posedge clk) disable iff (rst) 1'b1 |-> !(grant0 && grant1) && !(grant0 && grant2) && !(grant1 && grant2)",
+  "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && req0 |=> grant0 && !grant1 && !grant2",
+  "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && !req0 && req1 |=> grant1 && !grant0 && !grant2",
+  "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && !req0 && !req1 && req2 |=> grant2 && !grant0 && !grant1",
+  "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && !req0 && !req1 && !req2 |=> !grant0 && !grant1 && !grant2",
+  "@(posedge clk) disable iff (rst) grant0 || grant1 || grant2 |=> !grant0 && !grant1 && !grant2"
+ ],
+ "mode_controller_0010": [
+  "@(posedge clk) rst |=> off && !manual && !auto_active",
+  "@(posedge clk) disable iff (rst) 1'b1 |-> (off + manual + auto_active) == 2'd1",
+  "@(posedge clk) disable iff (rst) off && enable && auto_mode |=> auto_active",
+  "@(posedge clk) disable iff (rst) off && enable && !auto_mode |=> manual",
+  "@(posedge clk) disable iff (rst) off && !enable |=> off",
+  "@(posedge clk) disable iff (rst) (manual || auto_active) && turn_off |=> off",
+  "@(posedge clk) disable iff (rst) (manual || auto_active) && !turn_off && auto_mode |=> auto_active",
+  "@(posedge clk) disable iff (rst) (manual || auto_active) && !turn_off && !auto_mode |=> manual"
+ ],
+ "saturating_arithmetic_0002": [
+  "@(posedge clk) rst |=> value == 4'd8",
+  "@(posedge clk) disable iff (rst) load_mid |=> value == 4'd8",
+  "@(posedge clk) disable iff (rst) !load_mid && inc && !dec && value < 4'd13 |=> value == $past(value) + 4'd1",
+  "@(posedge clk) disable iff (rst) !load_mid && inc && !dec && value == 4'd13 |=> value == 4'd13",
+  "@(posedge clk) disable iff (rst) !load_mid && dec && !inc && value > 4'd2 |=> value == $past(value) - 4'd1",
+  "@(posedge clk) disable iff (rst) !load_mid && dec && !inc && value == 4'd2 |=> value == 4'd2",
+  "@(posedge clk) disable iff (rst) !load_mid && inc && dec |=> value == $past(value)",
+  "@(posedge clk) disable iff (rst) !load_mid && !inc && !dec |=> value == $past(value)",
+  "@(posedge clk) disable iff (rst) 1'b1 |-> (at_min == (value == 4'd2)) && (at_max == (value == 4'd13)) && value >= 4'd2 && value <= 4'd13"
+ ]
+}

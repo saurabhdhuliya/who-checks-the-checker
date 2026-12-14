@@ -1,0 +1,459 @@
+{
+ "summary": {
+  "pass": 60
+ },
+ "caught": {
+  "other": 14,
+  "same-cycle": 10
+ },
+ "total": {
+  "other": 14,
+  "same-cycle": 10
+ },
+ "rows": [
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) rst |=> count == 2'd0",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) disable iff (rst) clear |=> count == 2'd0",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) disable iff (rst) !clear && enable && down && count > 2'd0 |=> count == $past(count) - 2'd1",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) disable iff (rst) !clear && enable && !down && count < 2'd3 |=> count == $past(count) + 2'd1",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) disable iff (rst) !clear && enable && down && count == 2'd0 |=> count == 2'd0",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) disable iff (rst) !clear && enable && !down && count == 2'd3 |=> count == 2'd3",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) disable iff (rst) !clear && !enable |=> count == $past(count)",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> (at_min == (count == 2'd0)) && (at_max == (count == 2'd3))",
+   "original": "pass"
+  },
+  {
+   "family": "counter_0003",
+   "mutant": "ignore_direction",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "counter_0003",
+   "mutant": "overflow_at_max",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "counter_0003",
+   "mutant": "underflow_at_zero",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) rst |=> !valid",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> ready == (!valid || pop)",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) flush |=> !valid && dout == 2'd0",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) !flush && push && !valid |=> valid && dout == $past(din)",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) !flush && push && valid && pop |=> valid && dout == $past(din)",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) !flush && !push && valid && pop |=> !valid",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) !flush && push && valid && !pop |=> valid && dout == $past(dout)",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) !flush && !push && !pop |=> valid == $past(valid) && dout == $past(dout)",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "prop": "@(posedge clk) disable iff (rst) !flush && !push && pop && !valid |=> !valid",
+   "original": "pass"
+  },
+  {
+   "family": "fifo_0004",
+   "mutant": "ignore_flush",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "fifo_0004",
+   "mutant": "push_beats_flush",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "fifo_0004",
+   "mutant": "stale_data_on_flush",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "interrupt_0002",
+   "prop": "@(posedge clk) rst |=> !pending",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0002",
+   "prop": "@(posedge clk) disable iff (rst) !pending && irq && !mask |=> pending",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0002",
+   "prop": "@(posedge clk) disable iff (rst) !pending && !(irq && !mask) |=> !pending",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0002",
+   "prop": "@(posedge clk) disable iff (rst) pending && ack |=> !pending",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0002",
+   "prop": "@(posedge clk) disable iff (rst) pending && !ack |=> pending",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0002",
+   "mutant": "ignore_ack",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "interrupt_0002",
+   "mutant": "ignore_mask",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "interrupt_0002",
+   "mutant": "mask_clears_pending",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) rst |=> !busy && !service0 && !service1",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> busy == (service0 || service1) && !(service0 && service1)",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) disable iff (rst) !busy && irq0 && !mask0 |=> service0 && !service1",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) disable iff (rst) !busy && !(irq0 && !mask0) && irq1 && !mask1 |=> service1 && !service0",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) disable iff (rst) !busy && !(irq0 && !mask0) && !(irq1 && !mask1) |=> !busy",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) disable iff (rst) busy && ack |=> !busy",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) disable iff (rst) service0 && !ack |=> service0 && !service1",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "prop": "@(posedge clk) disable iff (rst) service1 && !ack |=> service1 && !service0",
+   "original": "pass"
+  },
+  {
+   "family": "interrupt_0003",
+   "mutant": "ignore_mask0",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "interrupt_0003",
+   "mutant": "service0_stuck",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "interrupt_0003",
+   "mutant": "wrong_priority",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "arbiter_0001",
+   "prop": "@(posedge clk) rst |=> !grant0 && !grant1",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0001",
+   "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> !(grant0 && grant1)",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0001",
+   "prop": "@(posedge clk) disable iff (rst) !grant0 && !grant1 && req0 |=> grant0 && !grant1",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0001",
+   "prop": "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !req0 && req1 |=> grant1 && !grant0",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0001",
+   "prop": "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !req0 && !req1 |=> !grant0 && !grant1",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0001",
+   "prop": "@(posedge clk) disable iff (rst) grant0 || grant1 |=> !grant0 && !grant1",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0001",
+   "mutant": "grant0_stuck",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "arbiter_0001",
+   "mutant": "grant1_stuck",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "arbiter_0001",
+   "mutant": "reverse_priority",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "arbiter_0005",
+   "prop": "@(posedge clk) rst |=> !grant0 && !grant1 && !grant2",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0005",
+   "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> !(grant0 && grant1) && !(grant0 && grant2) && !(grant1 && grant2)",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0005",
+   "prop": "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && req0 |=> grant0 && !grant1 && !grant2",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0005",
+   "prop": "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && !req0 && req1 |=> grant1 && !grant0 && !grant2",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0005",
+   "prop": "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && !req0 && !req1 && req2 |=> grant2 && !grant0 && !grant1",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0005",
+   "prop": "@(posedge clk) disable iff (rst) !grant0 && !grant1 && !grant2 && !req0 && !req1 && !req2 |=> !grant0 && !grant1 && !grant2",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0005",
+   "prop": "@(posedge clk) disable iff (rst) grant0 || grant1 || grant2 |=> !grant0 && !grant1 && !grant2",
+   "original": "pass"
+  },
+  {
+   "family": "arbiter_0005",
+   "mutant": "grant2_stuck",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "arbiter_0005",
+   "mutant": "req1_over_req0",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "arbiter_0005",
+   "mutant": "req2_over_req1",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) rst |=> off && !manual && !auto_active",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> (off + manual + auto_active) == 2'd1",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) disable iff (rst) off && enable && auto_mode |=> auto_active",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) disable iff (rst) off && enable && !auto_mode |=> manual",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) disable iff (rst) off && !enable |=> off",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) disable iff (rst) (manual || auto_active) && turn_off |=> off",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) disable iff (rst) (manual || auto_active) && !turn_off && auto_mode |=> auto_active",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "prop": "@(posedge clk) disable iff (rst) (manual || auto_active) && !turn_off && !auto_mode |=> manual",
+   "original": "pass"
+  },
+  {
+   "family": "mode_controller_0010",
+   "mutant": "drop_t1",
+   "cls": "same-cycle",
+   "caught": true
+  },
+  {
+   "family": "mode_controller_0010",
+   "mutant": "drop_t2",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "mode_controller_0010",
+   "mutant": "drop_t4",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) rst |=> value == 4'd8",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) load_mid |=> value == 4'd8",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) !load_mid && inc && !dec && value < 4'd13 |=> value == $past(value) + 4'd1",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) !load_mid && inc && !dec && value == 4'd13 |=> value == 4'd13",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) !load_mid && dec && !inc && value > 4'd2 |=> value == $past(value) - 4'd1",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) !load_mid && dec && !inc && value == 4'd2 |=> value == 4'd2",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) !load_mid && inc && dec |=> value == $past(value)",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) !load_mid && !inc && !dec |=> value == $past(value)",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "prop": "@(posedge clk) disable iff (rst) 1'b1 |-> (at_min == (value == 4'd2)) && (at_max == (value == 4'd13)) && value >= 4'd2 && value <= 4'd13",
+   "original": "pass"
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "mutant": "ignore_decrement",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "mutant": "ignore_load",
+   "cls": "other",
+   "caught": true
+  },
+  {
+   "family": "saturating_arithmetic_0002",
+   "mutant": "inc_when_both",
+   "cls": "same-cycle",
+   "caught": true
+  }
+ ]
+}

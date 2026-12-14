@@ -1,0 +1,172 @@
+[
+ {
+  "family": "counter_0002",
+  "mutant": "ignore_clear",
+  "buggy_rtl": "module dut (\n    input  wire clk,\n    input  wire rst,\n    input  wire clear,\n    input  wire enable,\n    output reg  [1:0] count,\n    output wire is_zero\n);\n\n    always @(posedge clk) begin\n        if (rst) begin\n            count <= 2'd0;\n        end\n        else begin\n            if (enable && (count == 2'd3)) count <= 2'd0;\n            else if (enable && (count < 2'd3)) count <= count + 2'd1;\n            else count <= count;\n        end\n    end\n\n    assign is_zero = count == 2'd0;\nendmodule\n",
+  "spec": {
+   "description": "Two-bit modulo up-counter that wraps from three to zero.",
+   "inputs": [
+    "clear",
+    "enable"
+   ],
+   "outputs": [
+    "count",
+    "is_zero"
+   ],
+   "widths": {
+    "count": 2
+   },
+   "reset": {
+    "name": "rst",
+    "active": "high",
+    "synchronous": true
+   },
+   "sentences": [
+    "is_zero is asserted exactly when count is zero",
+    "reset leaves the counter at zero",
+    "clear resets the counter to zero",
+    "when disabled the counter holds its value",
+    "below the maximum an enabled counter increments",
+    "an enabled maximum count wraps to zero"
+   ]
+  }
+ },
+ {
+  "family": "fifo_0005",
+  "mutant": "ignore_pop",
+  "buggy_rtl": "module dut (\n    input  wire clk,\n    input  wire rst,\n    input  wire push,\n    input  wire pop,\n    input  wire [1:0] din,\n    output wire [1:0] dout,\n    output wire [1:0] count,\n    output wire empty,\n    output wire full,\n    output wire ready\n);\n\n    reg [1:0] head_reg;\n    reg [1:0] tail_reg;\n    reg [1:0] count_reg;\n\n    always @(posedge clk) begin\n        if (rst) begin\n            head_reg <= 2'd0;\n            tail_reg <= 2'd0;\n            count_reg <= 2'd0;\n        end\n        else begin\n            if (push && (count_reg == 2'd0)) head_reg <= din;\n            else if (push && pop && (count_reg == 2'd1)) head_reg <= din;\n            else if (pop && (count_reg == 2'd2)) head_reg <= tail_reg;\n            else head_reg <= head_reg;\n            if (push && !pop && (count_reg == 2'd1)) tail_reg <= din;\n            else tail_reg <= tail_reg;\n            if (push && (count_reg < 2'd2) && !(pop && (count_reg > 2'd0))) count_reg <= count_reg + 2'd1;\n            else count_reg <= count_reg;\n        end\n    end\n\n    assign dout = head_reg;\n    assign count = count_reg;\n    assign empty = count_reg == 2'd0;\n    assign full = count_reg == 2'd2;\n    assign ready = count_reg < 2'd2;\nendmodule\n",
+  "spec": {
+   "description": "Two-entry queue with head, tail, and explicit occupancy tracking.",
+   "inputs": [
+    "push",
+    "pop",
+    "din"
+   ],
+   "outputs": [
+    "dout",
+    "count",
+    "empty",
+    "full",
+    "ready"
+   ],
+   "widths": {
+    "din": 2,
+    "dout": 2,
+    "count": 2
+   },
+   "reset": {
+    "name": "rst",
+    "active": "high",
+    "synchronous": true
+   },
+   "sentences": [
+    "queue occupancy never exceeds two",
+    "empty full and ready agree with occupancy",
+    "reset produces an empty queue",
+    "a push into an empty queue creates the head item",
+    "a second push without pop fills the queue",
+    "popping the only item empties the queue",
+    "popping a full queue reduces occupancy to one"
+   ]
+  }
+ },
+ {
+  "family": "handshake_0006",
+  "mutant": "force_exit_t2",
+  "buggy_rtl": "module dut (\n    input  wire clk,\n    input  wire rst,\n    input  wire req,\n    input  wire accept,\n    output reg  busy,\n    output reg  ack\n);\n    localparam [1:0] IDLE  = 2'd0;\n    localparam [1:0] WAIT  = 2'd1;\n    localparam [1:0] ACK   = 2'd2;\n\n    reg [1:0] state, next_state;\n\n    always @* begin\n        next_state = state;\n        case (state)\n            IDLE: next_state = WAIT;\n            WAIT: next_state = (accept) ? ACK : ((!accept) ? WAIT : (WAIT));\n            ACK: next_state = (req) ? ACK : ((!req) ? IDLE : (ACK));\n            default: next_state = IDLE;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (rst)\n            state <= IDLE;\n        else\n            state <= next_state;\n    end\n\n    always @* begin\n        busy = 1'b0;\n        ack = 1'b0;\n        case (state)\n            IDLE: begin\n                busy = 1'b0;\n                ack = 1'b0;\n            end\n            WAIT: begin\n                busy = 1'b1;\n                ack = 1'b0;\n            end\n            ACK: begin\n                busy = 1'b0;\n                ack = 1'b1;\n            end\n            default: begin end\n        endcase\n    end\nendmodule\n",
+  "spec": {
+   "description": "Request remains active until acknowledge, then waits for request release.",
+   "inputs": [
+    "req",
+    "accept"
+   ],
+   "outputs": [
+    "busy",
+    "ack"
+   ],
+   "widths": {},
+   "reset": {
+    "name": "rst",
+    "active": "high",
+    "synchronous": true,
+    "state": "IDLE"
+   },
+   "sentences": [
+    "observable state outputs always encode at most one active mode",
+    "reset returns the controller to its reset behavior",
+    "IDLE transitions to WAIT when req",
+    "IDLE transitions to IDLE when !req",
+    "WAIT transitions to ACK when accept",
+    "WAIT transitions to WAIT when !accept",
+    "ACK transitions to ACK when req",
+    "ACK transitions to IDLE when !req"
+   ]
+  }
+ },
+ {
+  "family": "pulse_event_0002",
+  "mutant": "drop_t1",
+  "buggy_rtl": "module dut (\n    input  wire clk,\n    input  wire rst,\n    input  wire event_in,\n    output reg  armed,\n    output reg  pulse,\n    output reg  blocked\n);\n    localparam [1:0] ARMED = 2'd0;\n    localparam [1:0] PULSE = 2'd1;\n    localparam [1:0] BLOCKED = 2'd2;\n\n    reg [1:0] state, next_state;\n\n    always @* begin\n        next_state = state;\n        case (state)\n            ARMED: next_state = (!event_in) ? ARMED : (ARMED);\n            PULSE: next_state = BLOCKED;\n            BLOCKED: next_state = (event_in) ? BLOCKED : ((!event_in) ? ARMED : (BLOCKED));\n            default: next_state = ARMED;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (rst)\n            state <= ARMED;\n        else\n            state <= next_state;\n    end\n\n    always @* begin\n        armed = 1'b0;\n        pulse = 1'b0;\n        blocked = 1'b0;\n        case (state)\n            ARMED: begin\n                armed = 1'b1;\n                pulse = 1'b0;\n                blocked = 1'b0;\n            end\n            PULSE: begin\n                armed = 1'b0;\n                pulse = 1'b1;\n                blocked = 1'b0;\n            end\n            BLOCKED: begin\n                armed = 1'b0;\n                pulse = 1'b0;\n                blocked = 1'b1;\n            end\n            default: begin end\n        endcase\n    end\nendmodule\n",
+  "spec": {
+   "description": "Pulse/event controller implementing rising rearm semantics.",
+   "inputs": [
+    "event_in"
+   ],
+   "outputs": [
+    "armed",
+    "pulse",
+    "blocked"
+   ],
+   "widths": {},
+   "reset": {
+    "name": "rst",
+    "active": "high",
+    "synchronous": true,
+    "state": "ARMED"
+   },
+   "sentences": [
+    "observable state outputs always encode at most one active mode",
+    "reset returns the controller to its reset behavior",
+    "ARMED transitions to PULSE when event_in",
+    "ARMED transitions to ARMED when !event_in",
+    "PULSE transitions to BLOCKED when true",
+    "BLOCKED transitions to BLOCKED when event_in",
+    "BLOCKED transitions to ARMED when !event_in"
+   ]
+  }
+ },
+ {
+  "family": "rate_limiter_0001",
+  "mutant": "ignore_consume",
+  "buggy_rtl": "module dut (\n    input  wire clk,\n    input  wire rst,\n    input  wire refill,\n    input  wire consume,\n    output reg  [2:0] tokens,\n    output wire allow,\n    output wire full\n);\n\n    always @(posedge clk) begin\n        if (rst) begin\n            tokens <= 3'd0;\n        end\n        else begin\n            if (refill && (tokens < 3'd7)) tokens <= tokens + 3'd1;\n            else tokens <= tokens;\n        end\n    end\n\n    assign allow = tokens != 3'd0;\n    assign full = tokens == 3'd7;\nendmodule\n",
+  "spec": {
+   "description": "Three-bit token bucket with refill priority and guarded consumption.",
+   "inputs": [
+    "refill",
+    "consume"
+   ],
+   "outputs": [
+    "tokens",
+    "allow",
+    "full"
+   ],
+   "widths": {
+    "tokens": 3
+   },
+   "reset": {
+    "name": "rst",
+    "active": "high",
+    "synchronous": true
+   },
+   "sentences": [
+    "allow is asserted exactly when a token is available",
+    "full is asserted exactly at capacity",
+    "reset empties the token bucket",
+    "refill adds one token below capacity",
+    "consume removes one token when refill is absent",
+    "consuming an empty bucket cannot underflow",
+    "without refill or consume the number of tokens remains unchanged"
+   ]
+  }
+ }
+]

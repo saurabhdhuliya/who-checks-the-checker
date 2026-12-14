@@ -1,0 +1,22 @@
+{
+ "stats": {
+  "tasks": 192,
+  "bugs": 576,
+  "bugs in flagged blind spot": 91,
+  "missed": 562,
+  "missed & in blind spot": 87,
+  "caught": 14,
+  "caught & in blind spot": 4
+ },
+ "questions": {
+  "INPUT NEVER CHECKED": 150
+ },
+ "examples": [
+  "arbiter_0008__canonical_case bug=drop_t2 unchecked inputs=['req1']",
+  "arbiter_0008__canonical_case bug=drop_t3 unchecked inputs=['req1', 'req2']",
+  "arbiter_0008__onehot_case bug=drop_t1 unchecked inputs=['req0']",
+  "arbiter_0008__onehot_case bug=drop_t2 unchecked inputs=['req0', 'req1']",
+  "arbiter_0008__onehot_case bug=drop_t3 unchecked inputs=['req0', 'req1', 'req2']",
+  "counter_0007__ternary bug=ignore_reload unchecked inputs=['reload']"
+ ]
+}

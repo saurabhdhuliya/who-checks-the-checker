@@ -1,0 +1,212 @@
+[
+ {
+  "task": "arbiter_0010__canonical_case",
+  "prop": "p_req0_grant0",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) req0 |-> grant0;"
+ },
+ {
+  "task": "arbiter_0010__canonical_case",
+  "prop": "p_req1_grant1",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) req1 |-> grant1;"
+ },
+ {
+  "task": "arbiter_0010__canonical_case",
+  "prop": "p_no_simultaneous_grants",
+  "published": "pass",
+  "ours": "pass",
+  "body": "@(posedge clk) disable iff (rst) (req0 && req1) |-> !(grant0 && grant1);"
+ },
+ {
+  "task": "arbiter_0010__canonical_case",
+  "prop": "p_grant0_done",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) grant0 |-> done;"
+ },
+ {
+  "task": "arbiter_0010__canonical_case",
+  "prop": "p_grant1_done",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) grant1 |-> done;"
+ },
+ {
+  "task": "arbiter_0010__onehot_case",
+  "prop": "p_req0_grant0",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) req0 |-> grant0;"
+ },
+ {
+  "task": "arbiter_0010__onehot_case",
+  "prop": "p_req1_grant1",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) req1 |-> grant1;"
+ },
+ {
+  "task": "arbiter_0010__onehot_case",
+  "prop": "p_no_simultaneous_grants",
+  "published": "pass",
+  "ours": "pass",
+  "body": "@(posedge clk) disable iff (rst) (req0 && req1) |-> !(grant0 && grant1);"
+ },
+ {
+  "task": "arbiter_0010__onehot_case",
+  "prop": "p_grant0_done",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) grant0 |-> done;"
+ },
+ {
+  "task": "arbiter_0010__onehot_case",
+  "prop": "p_grant1_done",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) grant1 |-> done;"
+ },
+ {
+  "task": "arbiter_0010__nested_if",
+  "prop": "p_req0_grant0",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) req0 |-> grant0;"
+ },
+ {
+  "task": "arbiter_0010__nested_if",
+  "prop": "p_req1_grant1",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) req1 |-> grant1;"
+ },
+ {
+  "task": "arbiter_0010__nested_if",
+  "prop": "p_no_simultaneous_grants",
+  "published": "pass",
+  "ours": "pass",
+  "body": "@(posedge clk) disable iff (rst) (req0 && req1) |-> !(grant0 && grant1);"
+ },
+ {
+  "task": "arbiter_0010__nested_if",
+  "prop": "p_grant0_done",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) grant0 |-> done;"
+ },
+ {
+  "task": "arbiter_0010__nested_if",
+  "prop": "p_grant1_done",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) grant1 |-> done;"
+ },
+ {
+  "task": "arbiter_0010__factored_flags",
+  "prop": "p_no_concurrent_grants",
+  "published": "pass",
+  "ours": "error",
+  "body": "@(posedge clk) disable iff (rst) (grant0 && grant1 |-> 0);"
+ },
+ {
+  "task": "interrupt_0008__canonical_case",
+  "prop": "p_low_pending",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) low_pending |-> (irq_lo && !irq_hi);"
+ },
+ {
+  "task": "interrupt_0008__canonical_case",
+  "prop": "p_high_pending",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) high_pending |-> (irq_hi && !irq_lo);"
+ },
+ {
+  "task": "interrupt_0008__canonical_case",
+  "prop": "p_service",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) service |-> ack;"
+ },
+ {
+  "task": "interrupt_0008__nested_if",
+  "prop": "p_low_pending",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) low_pending |-> (irq_lo && !irq_hi);"
+ },
+ {
+  "task": "interrupt_0008__nested_if",
+  "prop": "p_high_pending",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) high_pending |-> (irq_hi && !irq_lo);"
+ },
+ {
+  "task": "interrupt_0008__nested_if",
+  "prop": "p_service",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) service |-> ack;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_low_pending_when_irq_hi",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) low_pending |-> irq_hi;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_high_pending_when_irq_lo",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) high_pending |-> irq_lo;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_service_when_ack",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) service |-> ack;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_low_pending_when_not_irq_hi_and_not_irq_lo",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) (irq_hi == 1'b0 && irq_lo == 1'b0) |-> low_pending == 1'b0;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_high_pending_when_not_irq_hi_and_ack",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) (irq_hi == 1'b0 && ack == 1'b1) |-> high_pending == 1'b0;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_service_when_not_ack",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) (ack == 1'b0) |-> service == 1'b0;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_low_pending_when_not_irq_lo_and_not_ack",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) (irq_lo == 1'b0 && ack == 1'b0) |-> low_pending == 1'b0;"
+ },
+ {
+  "task": "interrupt_0008__factored_flags",
+  "prop": "p_high_pending_when_not_irq_hi_and_not_ack",
+  "published": "fail",
+  "ours": "fail",
+  "body": "@(posedge clk) disable iff (rst) (irq_hi == 1'b0 && ack == 1'b0) |-> high_pending == 1'b0;"
+ }
+]
